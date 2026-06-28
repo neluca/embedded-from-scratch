@@ -185,8 +185,8 @@ fibonacci:
 
     @ 迭代: for i=2 to n: next = a + b; a = b; b = next
     @ 保持 R5 = F(i-2), R0 = F(i-1)
-3:  subs    r4, r4, #1          @ i++
-    cmp     r4, #1
+3:  subs    r4, r4, #1          @ decrement counter
+    cmp     r4, #0
     beq     4f                  @ done
 
     @ R0 = F(i-1), R5 = F(i-2)

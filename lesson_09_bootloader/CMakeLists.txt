@@ -91,15 +91,17 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/qemu_run.cmake)
 add_qemu_targets(bootloader)
 
 # 运行合并的 firmware (bootloader ELF + app BIN)
-add_custom_target(run_firmware
-    COMMAND ${QEMU_PATH} -M microbit
-            -kernel $<TARGET_FILE:bootloader>
-            -device loader,file=${CMAKE_CURRENT_BINARY_DIR}/app.bin,addr=0x00002000
-            -semihosting -nographic -serial null -monitor none
-    DEPENDS bootloader app
-    COMMENT "Running bootloader -> app in QEMU"
-    USES_TERMINAL
-)
+if(QEMU_PATH)
+    add_custom_target(run_firmware
+        COMMAND ${QEMU_PATH} -M microbit
+                -kernel $<TARGET_FILE:bootloader>
+                -device loader,file=${CMAKE_CURRENT_BINARY_DIR}/app.bin,addr=0x00002000
+                -semihosting -nographic -serial null -monitor none
+        DEPENDS bootloader app
+        COMMENT "Running bootloader -> app in QEMU"
+        USES_TERMINAL
+    )
+endif()
 
 # 构建后分析
 add_custom_command(TARGET bootloader POST_BUILD

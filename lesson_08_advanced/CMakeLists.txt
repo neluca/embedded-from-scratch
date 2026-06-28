@@ -21,7 +21,6 @@ target_compile_options(${PROJECT_NAME} PRIVATE
     -ffreestanding
     -fno-builtin
     -fno-tree-loop-distribute-patterns
-    -Wall -Wextra
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${SRC_DIR})

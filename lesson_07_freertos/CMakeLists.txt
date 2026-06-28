@@ -62,7 +62,6 @@ target_link_options(${PROJECT_NAME} PRIVATE
     -T${LINKER_DIR}/microbit.ld
     -nostdlib
     -nostartfiles
-    -Wl,--gc-sections
     -Wl,-Map=${PROJECT_NAME}.map
     -Wl,--print-memory-usage
 )

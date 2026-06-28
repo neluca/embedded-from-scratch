@@ -38,7 +38,6 @@ static void sh_write_hex(uint32_t v)
 
 /* App 在 Flash 中的位置 */
 #define APP_START_ADDR 0x00002000
-#define APP_MAGIC_ADDR (APP_START_ADDR + 4)  /* 向量表[1] = reset_handler 地址 */
 #define APP_MAGIC_MIN  0x00002000            /* PC 至少应该在 App 区域内 */
 #define APP_MAGIC_MAX  0x00040000            /* Flash 结束 */
 

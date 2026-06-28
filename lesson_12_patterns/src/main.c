@@ -32,8 +32,8 @@ static void sh_write0(const char *s)
 }
 static void sh_write_hex(uint32_t v)
 {
-    char b[] = "00000000 ";
-    for (int i = 7; i >= 0; i--)
+    char b[] = "0x00000000\n";
+    for (int i = 9; i >= 2; i--)
     {
         uint32_t n = v & 0xF;
         b[i] = n < 10 ? '0' + n : 'A' + n - 10;

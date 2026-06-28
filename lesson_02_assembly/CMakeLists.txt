@@ -38,7 +38,6 @@ foreach(ASM_FILE ${ASM_FILES})
         -T${LINKER_DIR}/microbit.ld
         -nostdlib
         -nostartfiles
-        -Wl,--gc-sections
         -Wl,-Map=${EXE_NAME}.map
         -Wl,--print-memory-usage
     )
